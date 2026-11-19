@@ -1,0 +1,84 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/caveat/500.css';
+@import '@fontsource/caveat/700.css';
+@import 'katex/dist/katex.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --papel: #f5efe0;
+  --tinta: #1b2a41;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  margin: 0;
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  color: var(--tinta);
+  background-color: var(--papel);
+  /* caderno quadriculado */
+  background-image:
+    linear-gradient(rgba(42,127,158,.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42,127,158,.13) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #f6d743; color: #1b2a41; }
+
+@layer components {
+  .carimbo {
+    @apply border-[2.5px] border-tinta shadow-carimbo bg-papel;
+  }
+  .carimbo-sm {
+    @apply border-2 border-tinta shadow-carimbo2 bg-papel;
+  }
+  .marca-texto {
+    background: linear-gradient(transparent 55%, #f6d743 55%, #f6d743 92%, transparent 92%);
+    padding: 0 .15em;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 border-2 border-tinta bg-sol px-4 py-2 font-bold text-tinta shadow-carimbo2 transition-transform;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 0 #1b2a41; }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #1b2a41; }
+  .rotulo {
+    @apply font-mao text-2xl leading-none text-tomate;
+  }
+  .fita {
+    position: absolute; width: 90px; height: 26px; background: rgba(246,215,67,.75);
+    border-left: 2px dashed rgba(27,42,65,.25); border-right: 2px dashed rgba(27,42,65,.25);
+  }
+}
+
+/* sliders estilo régua */
+input[type='range'] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 14px; background: transparent; cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 8px; background: #1b2a41; border-radius: 0;
+  background-image: repeating-linear-gradient(90deg, #f5efe0 0 2px, transparent 2px 12px);
+  background-blend-mode: normal;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 26px; margin-top: -9px; background: #d94f30;
+  border: 2.5px solid #1b2a41; box-shadow: 2px 2px 0 #1b2a41;
+}
+input[type='range']::-moz-range-track { height: 8px; background: #1b2a41; }
+input[type='range']::-moz-range-thumb { width: 18px; height: 22px; background: #d94f30; border: 2.5px solid #1b2a41; border-radius: 0; }
+
+.katex { font-size: 1.12em; }
+.katex-display { margin: .4em 0; }
+
+.scroll-x { overflow-x: auto; scrollbar-width: thin; }
+
+@keyframes balanca { 0%,100% { transform: rotate(-1.2deg);} 50% { transform: rotate(1.2deg);} }
+.balanca { animation: balanca 5s ease-in-out infinite; transform-origin: top center; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
