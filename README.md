@@ -1,5 +1,7 @@
 # Física na Real — Física para o ENEM
 
+![Página inicial de Física na Real](./portfolio-preview.png)
+
 Uma aplicação de estudo de Física que conecta os conceitos da disciplina a situações concretas. O conteúdo é apresentado em tópicos, com questões e simulações para explorar os fenômenos de forma visual.
 
 ## O que a plataforma oferece
